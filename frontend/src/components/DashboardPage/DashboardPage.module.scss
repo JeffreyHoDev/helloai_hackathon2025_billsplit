@@ -1,0 +1,69 @@
+.dashboardContainer {
+  display: flex;
+  flex-direction: column;
+  /* Removed align-items: center; to allow content to span full width */
+  padding: 20px;
+  font-family: 'Arial', sans-serif;
+  background-color: #f0f2f5;
+  min-height: calc(100vh - 70px); // Adjust for header height
+}
+
+.mainContent {
+  width: 100%;
+  padding: 20px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin-top: 20px;
+  box-sizing: border-box; /* Ensure padding is included in the width */
+}
+
+.receiptGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.receiptCard {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease-in-out;
+  cursor: pointer; /* Add cursor pointer */
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
+
+.receiptImage {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.cardContent {
+  padding: 15px;
+}
+
+.cardTitle {
+  font-size: 18px;
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.cardDetail {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #999;
+  margin-top: 10px;
+}

@@ -1,0 +1,411 @@
+.container {
+  padding: 20px;
+  max-width: 1000px; /* Increased max-width for two-column layout */
+  margin: 20px auto;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.receiptContent {
+  display: flex;
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
+  gap: 20px; /* Space between columns */
+}
+
+.imageSection {
+  flex: 1; /* Takes available space */
+  min-width: 300px; /* Minimum width for image section */
+  text-align: center;
+  margin-top: 0; /* Reset margin */
+}
+
+.detailsSection {
+  flex: 2; /* Takes more space than image section */
+  min-width: 400px; /* Minimum width for details section */
+}
+
+.title {
+  color: #333;
+  text-align: left; /* Align title to left */
+  margin-bottom: 20px;
+}
+
+.errorMessage,
+.noReceiptMessage {
+  color: red;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.itemList,
+.participantList {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.item,
+.participant {
+  background-color: #f9f9f9;
+  border: 1px solid #eee;
+  padding: 10px;
+  margin-bottom: 5px;
+  border-radius: 4px;
+  display: flex; /* Added for checkbox alignment */
+  align-items: center; /* Added for checkbox alignment */
+  justify-content: space-between; /* Distribute content */
+}
+
+.itemDetails {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+}
+
+.itemActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.participantDetails {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+}
+
+.participantInfo {
+  /* This class is used as a handle for the participant's name and email span */
+  /* No specific styles needed at the moment, but good for structure. */
+}
+
+.editInput {
+  width: 100px;
+  padding: 5px;
+  margin-right: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.editButton,
+.confirmButton,
+.cancelButton {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  &:hover {
+    background-color: #0056b3;
+  }
+}
+
+.editButton {
+  background-color: #ffc107; /* Warning color */
+  &:hover {
+    background-color: #e0a800;
+  }
+}
+
+.confirmButton {
+  background-color: #28a745; /* Success color */
+  &:hover {
+    background-color: #218838;
+  }
+}
+
+.cancelButton {
+  background-color: #dc3545; /* Danger color */
+  &:hover {
+    background-color: #c82333;
+  }
+}
+
+.claimedBy {
+  font-size: 0.9em;
+  color: #6c757d;
+  margin-right: 10px;
+}
+
+.itemCheckbox {
+  margin-right: 10px; /* Space between checkbox and text */
+  transform: scale(1.2); /* Slightly larger checkbox */
+}
+
+.receiptImage {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto; /* Changed margin */
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.ownerActions button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-right: 10px;
+  &:hover {
+    background-color: #0056b3;
+  }
+}
+
+.ownerActionButton {
+  background-color: #28a745; /* A different color for owner actions */
+  margin-right: 10px;
+  &:hover {
+    background-color: #218838;
+  }
+}
+
+.totalSelected {
+  font-size: 1.1em;
+  font-weight: bold;
+  text-align: right;
+  margin-top: 20px;
+  color: #007bff;
+}
+
+.imageCarousel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+  position: relative;
+}
+
+.carouselButton {
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-size: 1.5em;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  &.left {
+    left: 10px;
+  }
+  &.right {
+    right: 10px;
+  }
+}
+
+.editReceiptButton {
+  background-color: #6c757d; /* A neutral color for the edit button */
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-left: 10px; /* Space from the title */
+  &:hover {
+    background-color: #5a6268;
+  }
+}
+
+.removeParticipantButton {
+  background-color: #dc3545; /* Danger color for remove */
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  margin-left: 10px;
+  &:hover {
+    background-color: #c82333;
+  }
+}
+
+.addParticipantSection {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  margin-bottom: 20px;
+  position: relative; /* Added for positioning friendSuggestions */
+}
+
+.addParticipantInput {
+  flex-grow: 1;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.addParticipantButton {
+  background-color: #28a745; /* Success color for add */
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  &:hover {
+    background-color: #218838;
+  }
+}
+
+.participantPhoto {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  margin-right: 12px;
+  object-fit: cover;
+}
+
+.friendSuggestions {
+  position: absolute;
+  top: 100%; /* Position below the input field */
+  left: 0; /* Align with the left edge of the input */
+  background-color: white;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  z-index: 10;
+  width: calc(100% - 20px); /* Adjust width to match input, considering padding/margin */
+  max-height: 150px;
+  overflow-y: auto;
+  list-style: none;
+  padding: 0;
+  /* margin-top: 5px; Removed as top: 100% handles vertical positioning */
+  border-radius: 4px;
+
+  li {
+    padding: 8px 12px;
+    cursor: pointer;
+    &:hover {
+      background-color: #f0f0f0;
+    }
+  }
+}
+
+.submitSelectedItemsButton {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 15px;
+  width: 100%;
+  &:hover {
+    background-color: #0056b3;
+  }
+}
+
+.itemPending {
+  background-color: #fff3cd; /* Light yellow for pending */
+  border-color: #ffeeba;
+}
+
+.itemConfirmed {
+  background-color: #d4edda; /* Light green for confirmed */
+  border-color: #c3e6cb;
+}
+
+.itemStatus {
+  font-size: 0.9em;
+  color: #6c757d;
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+.confirmPaymentButton {
+  background-color: #28a745; /* Success color */
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  &:hover {
+    background-color: #218838;
+  }
+}
+
+.submitSelectedItemsButton {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 15px;
+  width: 100%;
+  &:hover {
+    background-color: #0056b3;
+  }
+}
+
+.itemPending {
+  background-color: #fff3cd; /* Light yellow for pending */
+  border-color: #ffeeba;
+}
+
+.itemConfirmed {
+  background-color: #d4edda; /* Light green for confirmed */
+  border-color: #c3e6cb;
+}
+
+.itemStatus {
+  font-size: 0.9em;
+  color: #6c757d;
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+.claimedByInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-grow: 1; /* Allow it to take up available space */
+}
+
+.claimedByPhoto {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #f0f0f0; /* A fallback background */
+}
+
+.confirmPaymentButton {
+  background-color: #28a745; /* Success color */
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  &:hover {
+    background-color: #218838;
+  }
+}
+
+.qrCodeSection {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.qrCodeImage {
+  max-width: 150px;
+  height: auto;
+  cursor: pointer;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
